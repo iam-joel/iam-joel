@@ -1,9 +1,11 @@
 # Weekly inventory of classical public-key cryptography (RSA, ECDSA, ECDH, X25519).
 # Post-quantum migration aid. Call sites recorded in `.github/crypto-inventory-baseline` are
-# listed; one that is not in the baseline fails the run, so it gets a deliberate review against
-# the post-quantum migration list (NIST IR 8547: quantum-vulnerable public-key crypto is
-# deprecated after 2030). To accept new call sites, paste the job's "Baseline" block into that
-# file: one `path match` pair per line.
+# listed; one that is not in the baseline fails the run, so it gets a deliberate review against the
+# post-quantum migration list (NIST IR 8547: quantum-vulnerable public-key crypto is deprecated after
+# 2030). To accept new call sites, paste the job's "Baseline" block into that file: one `path match`
+# pair per line.
+# The scan uses grep because the hosted runner ships no ripgrep, and a scanner that fails or matches
+# nothing fails the run instead of passing as an empty inventory.
 
 name: Crypto inventory
 
@@ -29,15 +31,40 @@ jobs:
           set -euo pipefail
           export LC_ALL=C
           baseline=.github/crypto-inventory-baseline
-          found="$(
-            rg -n -o \
-              --glob '!**/node_modules/**' --glob '!**/dist/**' --glob '!**/.output/**' \
-              --glob '!**/target/**' --glob '!**/artifacts/**' --glob '!*.lock' \
-              --glob '!package-lock.json' --glob '!*.min.js' --glob '!*.map' \
-              'RS256|RS384|RS512|RSA-OAEP|RSA1_5|ECDSA|ES256|ES384|ES512|ECDH-ES|\bP-256\b|\bP-384\b|secp256k1|createECDH|createDiffieHellman|generateKeyPair|publicEncrypt|privateDecrypt' \
-              . | sed 's|^\./||' | awk -F: '{ print $1, $NF }' | sort -u || true
-          )"
+          pattern='RS256|RS384|RS512|RSA-OAEP|RSA1_5|ECDSA|ES256|ES384|ES512|ECDH-ES|\bP-256\b|\bP-384\b|secp256k1|createECDH|createDiffieHellman|generateKeyPair|publicEncrypt|privateDecrypt'
+          # grep, because the hosted runner has no ripgrep. It exits 0 for a match, 1 for none and anything
+          # else for an error: a broken scanner must fail the run, not report an empty inventory. The canary
+          # proves the scanner matches a line built to match before anything is believed.
+          canary="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/crypto-inventory-canary.$$"
+          trap 'rm -f "$canary" || :' EXIT
+          printf 'const alg = "RS256";\n' >"$canary"
+          [[ "$(grep -Eno "$pattern" "$canary")" == *RS256* ]] || {
+            echo "::error title=Classical asymmetric crypto scan failed::the scanner did not match a line built to match"
+            exit 1
+          }
+          # Hidden files and directories are skipped, as ripgrep did by default. The scan starts at the
+          # top-level entries rather than at `.`, which GNU grep would itself match against --exclude-dir='.*'.
+          shopt -s nullglob
+          top=(*)
+          if [ ${#top[@]} -eq 0 ]; then
+            hits=""
+          else
+            hits="$(
+              grep -rEnoIH \
+                --exclude-dir='.*' --exclude='.*' \
+                --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.output \
+                --exclude-dir=target --exclude-dir=artifacts \
+                --exclude='*.lock' --exclude=package-lock.json --exclude='*.min.js' --exclude='*.map' \
+                "$pattern" \
+                "${top[@]}" || [ $? -eq 1 ]
+            )" || { echo "::error title=Classical asymmetric crypto scan failed::the scan ended with an error, not a result; see the log"; exit 1; }
+          fi
+          found="$(sed 's|^\./||' <<<"$hits" | awk -F: 'NF && $1 != "" { print $1, $NF }' | sort -u)"
           known="$([ -f "$baseline" ] && sort -u "$baseline" || true)"
+          if [ -z "$found" ] && [ -n "$known" ]; then
+            echo "::error title=Classical asymmetric crypto scan found nothing::the baseline records $(printf '%s\n' "$known" | grep -c .) site(s), so the scan is not seeing the tree"
+            exit 1
+          fi
           new="$(
             comm -13 <(printf '%s\n' "$known") <(printf '%s\n' "$found") | sed '/^$/d'
           )"
@@ -68,7 +95,8 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+          echo "call sites: $(printf '%s\n' "$found" | grep -c . || true); outside the baseline: $(printf '%s\n' "$new" | grep -c . || true)"
           if [ -n "$new" ]; then
-            echo "::error title=Classical asymmetric crypto outside the baseline::$(printf '%s\n' "$new" | wc -l) call site(s) are not in $baseline; see the job summary"
+            echo "::error title=Classical asymmetric crypto outside the baseline::$(printf '%s\n' "$new" | grep -c . || true) call site(s) are not in $baseline; see the job summary"
             exit 1
           fi
