@@ -1,0 +1,74 @@
+# Weekly inventory of classical public-key cryptography (RSA, ECDSA, ECDH, X25519).
+# Post-quantum migration aid. Call sites recorded in `.github/crypto-inventory-baseline` are
+# listed; one that is not in the baseline fails the run, so it gets a deliberate review against
+# the post-quantum migration list (NIST IR 8547: quantum-vulnerable public-key crypto is
+# deprecated after 2030). To accept new call sites, paste the job's "Baseline" block into that
+# file: one `path match` pair per line.
+
+name: Crypto inventory
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 6 * * 1" # weekly, Monday 06:43 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: Classical asymmetric crypto
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare classical asymmetric cryptography against the baseline
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          baseline=.github/crypto-inventory-baseline
+          found="$(
+            rg -n -o \
+              --glob '!**/node_modules/**' --glob '!**/dist/**' --glob '!**/.output/**' \
+              --glob '!**/target/**' --glob '!**/artifacts/**' --glob '!*.lock' \
+              --glob '!package-lock.json' --glob '!*.min.js' --glob '!*.map' \
+              'RS256|RS384|RS512|RSA-OAEP|RSA1_5|ECDSA|ES256|ES384|ES512|ECDH-ES|\bP-256\b|\bP-384\b|secp256k1|createECDH|createDiffieHellman|generateKeyPair|publicEncrypt|privateDecrypt' \
+              . | sed 's|^\./||' | awk -F: '{ print $1, $NF }' | sort -u || true
+          )"
+          known="$([ -f "$baseline" ] && sort -u "$baseline" || true)"
+          new="$(
+            comm -13 <(printf '%s\n' "$known") <(printf '%s\n' "$found") | sed '/^$/d'
+          )"
+          {
+            echo "## Classical asymmetric cryptography"
+            echo ""
+            if [ -z "$found" ]; then
+              echo "No classical public-key call sites found."
+            else
+              echo "$(printf '%s\n' "$found" | wc -l) call site(s) in $(printf '%s\n' "$found" | awk '{ print $1 }' | sort -u | wc -l) file(s)."
+              echo ""
+              if [ -n "$new" ]; then
+                echo "### Not in \`$baseline\`"
+                echo ""
+                echo '```text'
+                printf '%s\n' "$new"
+                echo '```'
+              else
+                echo "All are recorded in \`$baseline\`."
+              fi
+              echo ""
+              echo "### Baseline"
+              echo ""
+              echo "Paste into \`$baseline\` to accept the call sites above."
+              echo ""
+              echo '```text'
+              printf '%s\n' "$found"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$new" ]; then
+            echo "::error title=Classical asymmetric crypto outside the baseline::$(printf '%s\n' "$new" | wc -l) call site(s) are not in $baseline; see the job summary"
+            exit 1
+          fi
