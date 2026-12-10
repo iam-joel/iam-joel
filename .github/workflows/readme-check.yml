@@ -1,0 +1,29 @@
+# Enforces what AGENTS.md used to say in prose: the profile repo stays content-only,
+# and the "README Refreshed <Mon YYYY>" badge (URL and alt) matches the month README.md last changed.
+name: README check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          bad="$(git ls-files | grep -E '(^|/)(package\.json|package-lock\.json|bun\.lockb?|pnpm-lock\.yaml|yarn\.lock)$|^(src|docs)/' || true)"
+          [ -z "$bad" ] || { echo "::error::content-only repo, remove: $bad"; exit 1; }
+          m="$(git log -1 --format=%cd --date=format:'%b %Y' -- README.md)"
+          url="$(grep -o 'README-Refreshed%20[A-Za-z]*%20[0-9]*' README.md | sed 's/.*Refreshed%20//; s/%20/ /')"
+          [ "$url" = "$m" ] || { echo "::error::badge says '$url', README.md last changed in '$m'"; exit 1; }
+          full="$(date -d "1 $m" +%B)"; y="${m#* }"
+          grep -q "alt=\"README refreshed in $full $y\"" README.md || { echo "::error::badge alt must say 'README refreshed in $full $y'"; exit 1; }
