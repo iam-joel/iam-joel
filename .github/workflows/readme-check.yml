@@ -20,7 +20,9 @@ jobs:
           fetch-depth: 0
       - run: |
           set -euo pipefail
-          bad="$(git ls-files | grep -E '(^|/)(package\.json|package-lock\.json|bun\.lockb?|pnpm-lock\.yaml|yarn\.lock)$|^(src|docs)/' || true)"
+          bad="$(git ls-files | grep -E '(^|/)(package\.json|package-lock\.json|bun\.lockb?|pnpm-lock\.yaml|yarn\.lock|Makefile|tsconfig[^/]*\.json|(vite|webpack|rollup|esbuild|biome)\.config\.[a-z]+|node_modules/.*)$|^(src|docs)/' || true)"
+          extra="$(git ls-files .github/workflows | grep -vE '^\.github/workflows/(readme-check|crypto-inventory)\.yml$' || true)"
+          [ -z "$extra" ] || { echo "::error::only readme-check.yml and crypto-inventory.yml workflows allowed, remove: $extra"; exit 1; }
           [ -z "$bad" ] || { echo "::error::content-only repo, remove: $bad"; exit 1; }
           m="$(git log -1 --format=%cd --date=format:'%b %Y' -- README.md)"
           url="$(grep -o 'README-Refreshed%20[A-Za-z]*%20[0-9]*' README.md | sed 's/.*Refreshed%20//; s/%20/ /')"
