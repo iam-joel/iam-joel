@@ -40,7 +40,7 @@
 ```typescript
 const joel = {
   location: "Toronto, Canada",
-  languages: ["TypeScript", "JavaScript", "Python", "Dart", "Shell"],
+  languages: ["TypeScript", "JavaScript", "Python", "Dart", "Go", "Shell"],
   frameworks: ["React", "Next.js", "Astro", "Flutter", "Node.js"],
   focus: ["frontend experiences", "full-stack apps", "clean developer workflows"],
   interests: ["web technologies", "content creation", "faith", "graphic design"],
@@ -81,7 +81,7 @@ I like contributions that leave a project easier to use: clearer docs, reproduci
 ### tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,astro,nodejs,python,dart,flutter,tailwind,git,bash,github,vscode&perline=7&theme=dark" alt="TypeScript, JavaScript, React, Next.js, Astro, Node.js, Python, Dart, Flutter, Tailwind CSS, Git, Bash, GitHub, and VS Code" />
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,astro,nodejs,python,golang,dart,flutter,tailwind,git,bash,github,vscode&perline=7&theme=dark" alt="TypeScript, JavaScript, React, Next.js, Astro, Node.js, Python, Go, Dart, Flutter, Tailwind CSS, Git, Bash, GitHub, and VS Code" />
 </p>
 
 ---
