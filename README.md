@@ -30,7 +30,7 @@
     <img src="https://img.shields.io/badge/Repositories-Public%20work-58A6FF?style=flat-square&logo=github&logoColor=white" alt="Public GitHub repositories" />
   </a>
   <img src="https://komarev.com/ghpvc/?username=iam-joel&style=flat-square&color=58A6FF" alt="Profile views" />
-  <img src="https://img.shields.io/badge/README-Refreshed%20Oct%202026-58A6FF?style=flat-square&logo=markdown&logoColor=white" alt="README refreshed in October 2026" />
+  <img src="https://img.shields.io/badge/README-Refreshed%20Dec%202026-58A6FF?style=flat-square&logo=markdown&logoColor=white" alt="README refreshed in December 2026" />
 </p>
 
 ---
