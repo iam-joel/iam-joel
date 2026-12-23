@@ -1,9 +1,10 @@
-# Enforces what AGENTS.md used to say in prose: the profile repo stays content-only,
-# and the "README Refreshed <Mon YYYY>" badge (URL and alt) matches the month README.md last changed.
+# Keeps the profile repo content-only, and checks that the
+# "README Refreshed <Mon YYYY>" badge (URL and alt) matches the month README.md last changed.
 name: README check
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
           [ -z "$extra" ] || { echo "::error::only the readme-check.yml workflow is allowed, remove: $extra"; exit 1; }
           [ -z "$bad" ] || { echo "::error::content-only repo, remove: $bad"; exit 1; }
           m="$(git log -1 --format=%cd --date=format:'%b %Y' -- README.md)"
-          url="$(grep -o 'README-Refreshed%20[A-Za-z]*%20[0-9]*' README.md | sed 's/.*Refreshed%20//; s/%20/ /')"
+          url="$(grep -o 'README-Refreshed%20[A-Za-z]*%20[0-9]*' README.md | sed 's/.*Refreshed%20//; s/%20/ /' || true)"
           [ "$url" = "$m" ] || { echo "::error::badge says '$url', README.md last changed in '$m'"; exit 1; }
           full="$(date -d "1 $m" +%B)"; y="${m#* }"
           grep -q "alt=\"README refreshed in $full $y\"" README.md || { echo "::error::badge alt must say 'README refreshed in $full $y'"; exit 1; }
