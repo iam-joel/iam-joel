@@ -7,7 +7,7 @@
 
 **Software designer and engineer in Toronto.** I design, build, and run my own products with TypeScript, React, and TanStack Start, and I write about what the work teaches me.
 
-Open to software engineering, AI engineering, and consulting work: [get in touch](https://www.joelcsaji.com/contact).
+Open to software engineering, AI engineering, and consulting work: [get&nbsp;in&nbsp;touch](https://www.joelcsaji.com/contact).
 
 [Portfolio](https://www.joelcsaji.com/portfolio) · [Blog](https://www.joelcsaji.com/blog) · [Now](https://www.joelcsaji.com/now) · [LinkedIn](https://www.linkedin.com/in/iam-joel) · [X](https://x.com/bitwitjoe)
 
