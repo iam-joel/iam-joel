@@ -17,12 +17,12 @@ Open to software engineering, AI engineering, and consulting work: [get in touch
 
 ### <picture><img src="assets/church-grid.svg" width="28" height="28" alt="" align="absmiddle"></picture> [Church Grid](https://churchgrid.app/)
 
-Church management software for members, attendance, giving, and email follow-up, all in one place. In private alpha.<br>
+Church management software for members, attendance, giving, and email follow-up. In private alpha.<br>
 `TanStack Start` `TypeScript` `PostgreSQL` [Church&nbsp;Grid&nbsp;case&nbsp;study](https://www.joelcsaji.com/portfolio/church-grid)
 
 ### <picture><img src="assets/moment-gallery.svg" width="28" height="28" alt="" align="absmiddle"></picture> [Moment Gallery](https://moment.gallery/)
 
-An Ontario photography portfolio and inquiry site: image-first and built to book.<br>
+Ontario sports and city photography: a portfolio, inquiries, and private client galleries.<br>
 `TanStack Start` `Cloudflare Workers` [Moment&nbsp;Gallery&nbsp;case&nbsp;study](https://www.joelcsaji.com/portfolio/moment-gallery)
 
 ### <picture><img src="assets/waveform-apps.svg" width="28" height="28" alt="" align="absmiddle"></picture> [Waveform Apps](https://www.waveformapps.com/)
