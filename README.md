@@ -32,7 +32,7 @@ My Toronto web studio: fixed-price websites and software for local businesses, w
 
 ### <picture><img src="assets/sodium.svg" width="28" height="28" alt="" align="absmiddle"></picture> [Sodium](https://sodium.joelcsaji.com/)
 
-Slack, Gmail, and your other web services in one light desktop window, each with its own sign-in. Free for Windows, macOS, and Linux.<br>
+Slack, Gmail, and your other web apps in one desktop window, each with its own sign-in. Free for Windows, macOS, and Linux.<br>
 `Tauri` `Rust` `Svelte` [Sodium&nbsp;case&nbsp;study](https://www.joelcsaji.com/portfolio/sodium)
 
 ## What I build with
