@@ -19,7 +19,7 @@ Open to software engineering, AI engineering, and consulting work: [get in touch
     <td>
       <strong><a href="https://churchgrid.app/">Church Grid</a></strong><br>
       Members, events, communication, giving, and reporting in one system, so small teams stop living in spreadsheets.<br>
-      Next.js, TypeScript, PostgreSQL · <a href="https://www.joelcsaji.com/portfolio/church-grid">Church Grid case study</a>
+      TanStack Start, TypeScript, PostgreSQL · <a href="https://www.joelcsaji.com/portfolio/church-grid">Church Grid case study</a>
     </td>
   </tr>
   <tr>
@@ -35,7 +35,7 @@ Open to software engineering, AI engineering, and consulting work: [get in touch
     <td>
       <strong><a href="https://www.waveformapps.com/">Waveform Apps</a></strong><br>
       My consulting practice: custom AI-powered web apps, from scoping through a maintained production system.<br>
-      Next.js, TypeScript, Cloudflare Workers · <a href="https://www.joelcsaji.com/portfolio/waveform-apps">Waveform Apps case study</a>
+      TanStack Start, TypeScript, Cloudflare Workers · <a href="https://www.joelcsaji.com/portfolio/waveform-apps">Waveform Apps case study</a>
     </td>
   </tr>
   <tr>
