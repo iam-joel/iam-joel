@@ -5,48 +5,35 @@
 
 # Joel Saji
 
-**Software designer and engineer in Toronto.** I design, build, and run my own products with TypeScript, React, Next.js, and TanStack Start, and I write about what the work teaches me.
+**Software designer and engineer in Toronto.** I design, build, and run my own products with TypeScript, React, and TanStack Start, and I write about what the work teaches me.
 
 Open to software engineering, AI engineering, and consulting work: [get in touch](https://www.joelcsaji.com/contact).
 
-[Portfolio](https://www.joelcsaji.com/portfolio) · [Blog](https://www.joelcsaji.com/blog) · [Current focus](https://www.joelcsaji.com/now) · [LinkedIn](https://www.linkedin.com/in/iam-joel) · [X](https://x.com/bitwitjoe)
+[Portfolio](https://www.joelcsaji.com/portfolio) · [Blog](https://www.joelcsaji.com/blog) · [Now](https://www.joelcsaji.com/now) · [LinkedIn](https://www.linkedin.com/in/iam-joel) · [X](https://x.com/bitwitjoe)
 
 ## Products I've built and run
 
-<table>
-  <tr>
-    <td width="74" valign="top"><picture><img src="assets/church-grid.svg" width="48" height="48" alt=""></picture></td>
-    <td>
-      <strong><a href="https://churchgrid.app/">Church Grid</a></strong><br>
-      Members, events, communication, giving, and reporting in one system, so small teams stop living in spreadsheets.<br>
-      TanStack Start, TypeScript, PostgreSQL · <a href="https://www.joelcsaji.com/portfolio/church-grid">Church Grid case study</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="74" valign="top"><picture><img src="assets/moment-gallery.svg" width="48" height="48" alt=""></picture></td>
-    <td>
-      <strong><a href="https://moment.gallery/">Moment Gallery</a></strong><br>
-      An Ontario photography portfolio and inquiry site: image-first and built to book.<br>
-      TanStack Start, React, Cloudflare Workers · <a href="https://www.joelcsaji.com/portfolio/moment-gallery">Moment Gallery case study</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="74" valign="top"><picture><img src="assets/waveform-apps.svg" width="48" height="48" alt=""></picture></td>
-    <td>
-      <strong><a href="https://www.waveformapps.com/">Waveform Apps</a></strong><br>
-      My consulting practice: custom AI-powered web apps, from scoping through a maintained production system.<br>
-      TanStack Start, TypeScript, Cloudflare Workers · <a href="https://www.joelcsaji.com/portfolio/waveform-apps">Waveform Apps case study</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="74" valign="top"><picture><img src="assets/sodium.svg" width="48" height="48" alt=""></picture></td>
-    <td>
-      <strong><a href="https://sodium.joelcsaji.com/">Sodium</a></strong><br>
-      Slack, Gmail, and your other web services in one light desktop window, each with its own sign-in.<br>
-      Tauri, Rust, Svelte · <a href="https://www.joelcsaji.com/portfolio/sodium">Sodium case study</a>
-    </td>
-  </tr>
-</table>
+<!-- <picture> stops GitHub from linking each icon to its image file. -->
+
+### <picture><img src="assets/church-grid.svg" width="28" height="28" alt="" align="top"></picture> [Church Grid](https://churchgrid.app/)
+
+Church management software for members, attendance, giving, and email follow-up, all in one place. In private alpha.<br>
+TanStack Start, TypeScript, PostgreSQL · [Church Grid case study](https://www.joelcsaji.com/portfolio/church-grid)
+
+### <picture><img src="assets/moment-gallery.svg" width="28" height="28" alt="" align="top"></picture> [Moment Gallery](https://moment.gallery/)
+
+An Ontario photography portfolio and inquiry site: image-first and built to book.<br>
+TanStack Start, React, Cloudflare Workers · [Moment Gallery case study](https://www.joelcsaji.com/portfolio/moment-gallery)
+
+### <picture><img src="assets/waveform-apps.svg" width="28" height="28" alt="" align="top"></picture> [Waveform Apps](https://www.waveformapps.com/)
+
+My Toronto web studio: fixed-price websites and software for local businesses, with support after launch.<br>
+TanStack Start, TypeScript, Cloudflare Workers · [Waveform Apps case study](https://www.joelcsaji.com/portfolio/waveform-apps)
+
+### <picture><img src="assets/sodium.svg" width="28" height="28" alt="" align="top"></picture> [Sodium](https://sodium.joelcsaji.com/)
+
+Slack, Gmail, and your other web services in one light desktop window, each with its own sign-in.<br>
+Tauri, Rust, Svelte · [Sodium case study](https://www.joelcsaji.com/portfolio/sodium)
 
 ## What I build with
 
@@ -66,4 +53,4 @@ I write about web engineering, AI, and faith. My other interests are graphic des
 
 I like contributions that leave a project easier to use: clearer docs, reproducible fixes, polished and accessible UI, and small workflow improvements that are easy to merge.
 
-<img src="https://img.shields.io/badge/README-Refreshed%20Dec%202026-a63a00?style=flat-square" alt="README refreshed in December 2026">
+<picture><img src="https://img.shields.io/badge/README-Refreshed%20Dec%202026-a63a00?style=flat-square" alt="README refreshed in December 2026"></picture>
