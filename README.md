@@ -18,22 +18,22 @@ Open to software engineering, AI engineering, and consulting work: [get in touch
 ### <picture><img src="assets/church-grid.svg" width="28" height="28" alt="" align="top"></picture> [Church Grid](https://churchgrid.app/)
 
 Church management software for members, attendance, giving, and email follow-up, all in one place. In private alpha.<br>
-TanStack Start, TypeScript, PostgreSQL · [Church Grid case study](https://www.joelcsaji.com/portfolio/church-grid)
+`TanStack Start` `TypeScript` `PostgreSQL` [Church Grid case study](https://www.joelcsaji.com/portfolio/church-grid)
 
 ### <picture><img src="assets/moment-gallery.svg" width="28" height="28" alt="" align="top"></picture> [Moment Gallery](https://moment.gallery/)
 
 An Ontario photography portfolio and inquiry site: image-first and built to book.<br>
-TanStack Start, React, Cloudflare Workers · [Moment Gallery case study](https://www.joelcsaji.com/portfolio/moment-gallery)
+`TanStack Start` `Cloudflare Workers` [Moment Gallery case study](https://www.joelcsaji.com/portfolio/moment-gallery)
 
 ### <picture><img src="assets/waveform-apps.svg" width="28" height="28" alt="" align="top"></picture> [Waveform Apps](https://www.waveformapps.com/)
 
 My Toronto web studio: fixed-price websites and software for local businesses, with support after launch.<br>
-TanStack Start, TypeScript, Cloudflare Workers · [Waveform Apps case study](https://www.joelcsaji.com/portfolio/waveform-apps)
+`TanStack Start` `Cloudflare Workers` [Waveform Apps case study](https://www.joelcsaji.com/portfolio/waveform-apps)
 
 ### <picture><img src="assets/sodium.svg" width="28" height="28" alt="" align="top"></picture> [Sodium](https://sodium.joelcsaji.com/)
 
 Slack, Gmail, and your other web services in one light desktop window, each with its own sign-in.<br>
-Tauri, Rust, Svelte · [Sodium case study](https://www.joelcsaji.com/portfolio/sodium)
+`Tauri` `Rust` `Svelte` [Sodium case study](https://www.joelcsaji.com/portfolio/sodium)
 
 ## What I build with
 
