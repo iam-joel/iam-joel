@@ -1,92 +1,69 @@
-<h1 align="center">Joel Saji</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="I build software people quietly rely on.">
+</picture>
 
-<p align="center">
-  <strong>Software developer in Toronto</strong> building polished web apps, useful tools,
-  and calm developer workflows. TypeScript, React, Next.js, and TanStack Start.
-</p>
+# Joel Saji
 
-<p align="center">
-  <a href="https://joelcsaji.com">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=28&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&multiline=false&repeat=false&width=560&height=56&lines=Hey+there!+I'm+Joel" alt="Hey there! I'm Joel. Visit my portfolio at joelcsaji.com" />
-  </a>
-</p>
+**Software designer and engineer in Toronto.** I design, build, and run my own products with TypeScript, React, Next.js, and TanStack Start, and I write about what the work teaches me.
 
-<p align="center">
-  <a href="https://joelcsaji.com">
-    <img src="https://img.shields.io/badge/Portfolio-joelcsaji.com-58A6FF?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio: joelcsaji.com" />
-  </a>
-  <a href="https://github.com/iam-joel">
-    <img src="https://img.shields.io/badge/GitHub-iam--joel-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub profile: iam-joel" />
-  </a>
-  <img src="https://img.shields.io/badge/Open%20Source-Contributor-58A6FF?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="Open source contributor" />
-  <img src="https://img.shields.io/badge/Open%20to%20work-Yes-2EA043?style=flat-square&logo=briefcase&logoColor=white" alt="Open to work" />
-</p>
+Open to software engineering, AI engineering, and consulting work: [get in touch](https://www.joelcsaji.com/contact).
 
-<p align="center">
-  <a href="https://github.com/iam-joel?tab=followers">
-    <img src="https://img.shields.io/badge/Follow-@iam--joel-58A6FF?style=flat-square&logo=github&logoColor=white" alt="Follow iam-joel on GitHub" />
-  </a>
-  <a href="https://github.com/iam-joel?tab=repositories">
-    <img src="https://img.shields.io/badge/Repositories-Public%20work-58A6FF?style=flat-square&logo=github&logoColor=white" alt="Public GitHub repositories" />
-  </a>
-  <img src="https://komarev.com/ghpvc/?username=iam-joel&style=flat-square&color=58A6FF" alt="Profile views" />
-  <img src="https://img.shields.io/badge/README-Refreshed%20Dec%202026-58A6FF?style=flat-square&logo=markdown&logoColor=white" alt="README refreshed in December 2026" />
-</p>
+[Portfolio](https://www.joelcsaji.com/portfolio) · [Blog](https://www.joelcsaji.com/blog) · [Current focus](https://www.joelcsaji.com/now) · [LinkedIn](https://www.linkedin.com/in/iam-joel) · [X](https://x.com/bitwitjoe)
 
----
+## Products I've built and run
 
-### a little about me
+<table>
+  <tr>
+    <td width="74" valign="top"><picture><img src="assets/church-grid.svg" width="48" height="48" alt=""></picture></td>
+    <td>
+      <strong><a href="https://churchgrid.app/">Church Grid</a></strong><br>
+      Members, events, communication, giving, and reporting in one system, so small teams stop living in spreadsheets.<br>
+      Next.js, TypeScript, PostgreSQL · <a href="https://www.joelcsaji.com/portfolio/church-grid">Church Grid case study</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="74" valign="top"><picture><img src="assets/moment-gallery.svg" width="48" height="48" alt=""></picture></td>
+    <td>
+      <strong><a href="https://moment.gallery/">Moment Gallery</a></strong><br>
+      An Ontario photography portfolio and inquiry site: image-first and built to book.<br>
+      TanStack Start, React, Cloudflare Workers · <a href="https://www.joelcsaji.com/portfolio/moment-gallery">Moment Gallery case study</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="74" valign="top"><picture><img src="assets/waveform-apps.svg" width="48" height="48" alt=""></picture></td>
+    <td>
+      <strong><a href="https://www.waveformapps.com/">Waveform Apps</a></strong><br>
+      My consulting practice: custom AI-powered web apps, from scoping through a maintained production system.<br>
+      Next.js, TypeScript, Cloudflare Workers · <a href="https://www.joelcsaji.com/portfolio/waveform-apps">Waveform Apps case study</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="74" valign="top"><picture><img src="assets/sodium.svg" width="48" height="48" alt=""></picture></td>
+    <td>
+      <strong><a href="https://sodium.joelcsaji.com/">Sodium</a></strong><br>
+      Slack, Gmail, and your other web services in one light desktop window, each with its own sign-in.<br>
+      Tauri, Rust, Svelte · <a href="https://www.joelcsaji.com/portfolio/sodium">Sodium case study</a>
+    </td>
+  </tr>
+</table>
 
-```typescript
-const joel = {
-  location: "Toronto, Canada",
-  languages: ["TypeScript", "JavaScript", "Python", "Dart", "Shell"],
-  frameworks: ["React", "Next.js", "Astro", "Flutter", "Node.js"],
-  focus: ["frontend experiences", "full-stack apps", "clean developer workflows"],
-  interests: ["web technologies", "content creation", "faith", "graphic design"],
-  currentlyLearning: ["better systems design", "shipping polished products"],
-};
-```
+## What I build with
 
----
+- **Web:** TypeScript, JavaScript, React, Next.js, TanStack Start, Astro, Tailwind CSS
+- **Backend and platform:** Node.js, Cloudflare Workers, PostgreSQL, Python, Shell, Git
+- **Desktop and mobile:** Tauri, Rust, Svelte, Flutter, Dart
 
-### what i like building
+## Writing
 
-| area | what that usually means |
-| --- | --- |
-| Frontend | Responsive interfaces, thoughtful component systems, and smooth user flows |
-| Full-stack | Practical app architecture with clear APIs, data models, and deployment paths |
-| Design-minded engineering | Small visual details, accessible interactions, and pages that feel finished |
-| Developer experience | Tooling, automation, and workflows that make teams move faster |
+I write about web engineering, AI, and faith. My other interests are graphic design and content creation.
 
----
+- [AI dictionary](https://www.joelcsaji.com/ai-dictionary): plain-English definitions for agents, tools, RAG, evals, and safety
+- [React 19 deep dive](https://www.joelcsaji.com/blog/react-19-deep-dive-server-components-compiler-hooks): Server Components, the Compiler, and the new hooks in practice
+- [The AI-powered developer](https://www.joelcsaji.com/blog/ai-powered-developer-2026): how AI coding tools change shipping, without outsourcing judgment
 
-### open source
+## Open source
 
-I like contributions that leave a project easier to use: clearer docs, reproducible fixes, polished UI, and small workflow improvements that help maintainers move with less friction.
+I like contributions that leave a project easier to use: clearer docs, reproducible fixes, polished and accessible UI, and small workflow improvements that are easy to merge.
 
-| contribution focus | how i try to help |
-| --- | --- |
-| Docs and onboarding | Clear READMEs, setup notes, and examples that make projects easier to adopt |
-| UI quality | Accessible React interfaces, responsive layouts, and interaction polish |
-| Developer experience | Scripts, automation, and tidy workflows that make repeated work simpler |
-| Maintenance | Focused fixes, helpful review notes, and small improvements that are easy to merge |
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=iam-joel&theme=github_dark" alt="Public GitHub contribution summary" />
-</p>
-
----
-
-### tech stack
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,astro,nodejs,python,dart,flutter,tailwind,git,bash,github,vscode&perline=7&theme=dark" alt="TypeScript, JavaScript, React, Next.js, Astro, Node.js, Python, Dart, Flutter, Tailwind CSS, Git, Bash, GitHub, and VS Code" />
-</p>
-
----
-
-<p align="center">
-  <i>&ldquo;Code is like humor. When you have to explain it, it&rsquo;s bad.&rdquo;</i><br />
-  <b>&mdash; Cory House</b>
-</p>
+<img src="https://img.shields.io/badge/README-Refreshed%20Dec%202026-a63a00?style=flat-square" alt="README refreshed in December 2026">
