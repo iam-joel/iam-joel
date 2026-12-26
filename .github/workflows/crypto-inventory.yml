@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
           export LC_ALL=C
           baseline=.github/crypto-inventory-baseline
-          pattern='RS256|RS384|RS512|RSA-OAEP|RSA1_5|ECDSA|ES256|ES384|ES512|ECDH-ES|\bP-256\b|\bP-384\b|secp256k1|createECDH|createDiffieHellman|generateKeyPair|publicEncrypt|privateDecrypt'
+          pattern='RS256|RS384|RS512|RSA-OAEP|RSA1_5|RSASSA-PKCS1|RSA-PSS|ECDSA|ES256|ES384|ES512|\bECDH\b|\bX25519\b|\bEd25519\b|\bP-256\b|\bP-384\b|secp256k1|createECDH|createDiffieHellman|generateKeyPair|publicEncrypt|privateDecrypt'
           # grep, because the hosted runner has no ripgrep. It exits 0 for a match, 1 for none and anything
           # else for an error: a broken scanner must fail the run, not report an empty inventory. The canary
           # proves the scanner matches a line built to match before anything is believed.
