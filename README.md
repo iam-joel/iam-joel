@@ -54,3 +54,5 @@ I write about web engineering, AI, and faith. My other interests are graphic des
 I like contributions that leave a project easier to use: clearer docs, reproducible fixes, polished and accessible UI, and small workflow improvements that are easy to merge.
 
 <picture><img src="https://img.shields.io/badge/README-Refreshed%20Dec%202026-a63a00?style=flat-square" alt="README refreshed in December 2026"></picture>
+
+<!-- After committing, before a push: .github/check.sh -->
